@@ -1,60 +1,47 @@
 # Portfólio — Davi Modro
 
-Site estático, de uma página, para apresentar projetos de software e o estudo em dados e machine learning. Não há build, backend nem dependências de pacote.
+Experiência em uma página: apresentação à esquerda, personagem 3D à direita e pensamentos clicáveis como navegação. React, TypeScript, Vite e Three.js. Sem backend.
 
-O conteúdo editável fica em [`js/site.config.js`](js/site.config.js). O visual fica em [`css/styles.css`](css/styles.css) e a montagem da página em [`js/main.js`](js/main.js).
-
-## Como editar
-
-Abra `js/site.config.js`.
-
-- Nome, curso, semestre, instituição e cidade: objeto `profile`.
-- Título e subtítulo da abertura: objeto `hero`.
-- Texto da seção Sobre: `about.paragraphs`. Se mudar curso ou semestre, atualize esses parágrafos também. As notas ao lado (formação, instituição, período, método) saem de `profile`.
-- Links: objeto `links`. Deixe `""` no que ainda não tiver endereço.
-- Projetos: array `projects`. Copie um objeto existente, troque o `slug` e preencha os campos. `demoUrl` vazio esconde o botão de demonstração. `codeUrl` vazio deixa o botão de código desativado.
-- Habilidades: array `skills`. Use `"projeto"` para o que já entrou em algum trabalho e `"estudo"` para o que ainda está em aprendizado.
-- Depois de publicar, preencha `siteUrl` com o endereço público para o link canônico.
-
-Capas são arquivos em `assets/`. Troque o caminho `cover` e o texto `coverAlt`.
-
-## O que já está preenchido
-
-| Campo | Origem |
-| --- | --- |
-| Nome, GitHub, LinkedIn, UNASP, 4º semestre, Conchal | Perfil público e o repositório [simple-rpg](https://github.com/DaviMdr/simple-rpg) |
-| Reino de Solmerya | README e código do jogo: C#, .NET, Windows Forms, JSON. Código aponta para o repositório. Sem demonstração, porque é um aplicativo desktop |
-| Capa do RPG | Ilustração nova, na paleta de `PixelSprites.cs`. Não havia screenshot no projeto |
-| Análise de Dados Bancários | Textos pedidos para o portfólio. Tecnologias: Python e Pandas. O repositório não estava nesta pasta nem nos repositórios públicos, então o link de código ficou vazio |
-| Habilidades | Só o que aparece em projetos públicos ou no que você descreveu como estudo |
-| E-mail e currículo | Vazios de propósito |
-
-## Como executar localmente
-
-Na pasta do projeto:
+## Como executar
 
 ```text
-python -m http.server 5500
+npm install
+npm run dev
 ```
 
-Abra `http://localhost:5500`.
+Abra o endereço que o Vite mostrar, em geral `http://localhost:5173`.
 
-Também dá para abrir o `index.html` direto no navegador. Os caminhos são relativos e não dependem de um servidor.
+Para gerar a versão de publicação:
+
+```text
+npm run build
+npm run preview
+```
+
+A pasta `dist` é o site estático.
 
 ## Como publicar
 
-O site é um conjunto de arquivos estáticos. Qualquer hospedagem de arquivos serve.
+GitHub Pages, Netlify ou Cloudflare Pages servem a pasta `dist`. O `base` do Vite está em `./`, então os caminhos funcionam em um subdiretório como `https://usuario.github.io/portfolio_mdrd/`.
 
-### GitHub Pages
+No GitHub Pages, use a branch de publicação apontando para `dist`, ou uma action que rode `npm run build`. Não publique a raiz do repositório: o `index.html` de desenvolvimento aponta para o código-fonte.
 
-1. Envie esta pasta para um repositório no GitHub.
-2. Em **Settings → Pages**, escolha **Deploy from a branch**.
-3. Selecione a branch principal e a pasta **/ (root)**.
-4. O endereço fica em `https://<usuário>.github.io/<repositório>/`.
-5. Cole esse endereço em `siteUrl`, no `js/site.config.js`, e envie de novo.
+## Onde editar
 
-Os caminhos do site são relativos, então funcionam tanto na raiz do domínio quanto em um subcaminho do GitHub Pages.
+- `src/data/profile.ts` — nome, textos, GitHub, LinkedIn, e-mail e currículo.
+- `src/data/thoughts.ts` — bolhas de pensamento, frase, cor, categoria e posição.
+- `src/data/projects.ts` — projetos. A categoria liga o card ao pensamento.
+- `src/data/skills.ts` — habilidades. `projeto` ou `estudo`.
+- `src/data/news.ts` — novidades. `publishedAt` é `AAAA-MM-DD`. O destaque dura `highlightDays` (14) para qualquer visitante.
 
-### Netlify ou Cloudflare Pages
+E-mail e currículo continuam vazios de propósito. O link de código da análise bancária também. Python e Pandas estão no card porque foram indicados para esse projeto; o repositório local não estava disponível para conferir.
 
-Arraste a pasta do projeto no painel, ou conecte o repositório. O diretório de publicação é a raiz. Não há comando de build.
+## Personagem 3D
+
+Enquanto `public/models/character.glb` não existir, a cena usa um personagem provisório feito em Three.js: pose pensativa, respiração, piscada e reação ao mouse e aos pensamentos.
+
+Para trocar pelo modelo próprio, coloque o arquivo em `public/models/character.glb`. A cena encaixa o modelo automaticamente. Se o arquivo falhar ou o WebGL não abrir, o restante do site continua usável.
+
+## Novidades
+
+Uma novidade publicada há menos de 14 dias ganha bolha com cor especial, animação de entrada e um cartão ao clique. O personagem faz uma animação curta de descoberta. Depois do prazo, a bolha permanece como pensamento normal e o texto continua na seção Contato.

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#121418" />
+    <meta name="theme-color" content="#09080f" />
     <title>Davi Modro — Portfólio</title>
     <meta
       name="description"
@@ -19,16 +19,14 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css" />
-    <script type="application/ld+json" id="structured-data">
+    <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
@@ -43,67 +41,11 @@
     </script>
   </head>
   <body>
-    <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-
-    <div class="rail">
-      <a class="mark" href="#inicio" data-mark aria-label="Início">DM</a>
-      <nav aria-label="Atalhos das seções">
-        <a href="#inicio" data-nav><span aria-hidden="true">01</span><span class="sr">Início</span></a>
-        <a href="#sobre" data-nav><span aria-hidden="true">02</span><span class="sr">Sobre</span></a>
-        <a href="#projetos" data-nav><span aria-hidden="true">03</span><span class="sr">Projetos</span></a>
-        <a href="#habilidades" data-nav><span aria-hidden="true">04</span><span class="sr">Habilidades</span></a>
-        <a href="#contato" data-nav><span aria-hidden="true">05</span><span class="sr">Contato</span></a>
-      </nav>
-    </div>
-
-    <div class="page">
-      <header class="site-header">
-        <div class="wrap header-bar">
-          <a class="brand" href="#inicio">
-            <span class="brand-mark" data-mark aria-hidden="true">DM</span>
-            <span data-brand>Davi Modro</span>
-          </a>
-          <nav id="menu" class="nav" aria-label="Principal">
-            <a href="#inicio" data-nav>Início</a>
-            <a href="#sobre" data-nav>Sobre</a>
-            <a href="#projetos" data-nav>Projetos</a>
-            <a href="#habilidades" data-nav>Habilidades</a>
-            <a href="#contato" data-nav>Contato</a>
-          </nav>
-          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
-            <span class="nav-toggle-label">Menu</span>
-          </button>
-        </div>
-      </header>
-
-      <main id="conteudo" tabindex="-1">
-        <noscript>
-          <div class="wrap noscript">
-            <h1>Desenvolvedor em construção, projetos em execução.</h1>
-            <p>
-              Estudante de Sistemas de Informação, explorando engenharia de software, dados e machine
-              learning através de projetos práticos.
-            </p>
-            <p><a href="https://github.com/DaviMdr">GitHub</a></p>
-            <p>Ative o JavaScript para carregar as seções do portfólio.</p>
-          </div>
-        </noscript>
-        <section id="inicio" class="section hero" aria-labelledby="titulo-inicio"></section>
-        <section id="sobre" class="section" aria-labelledby="titulo-sobre"></section>
-        <section id="projetos" class="section" aria-labelledby="titulo-projetos"></section>
-        <section id="habilidades" class="section" aria-labelledby="titulo-habilidades"></section>
-        <section id="contato" class="section" aria-labelledby="titulo-contato"></section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="wrap footer-row">
-          <p data-footer-name>Davi Mendonça Modro</p>
-          <p data-footer-meta></p>
-        </div>
-      </footer>
-    </div>
-
-    <script src="js/site.config.js"></script>
-    <script src="js/main.js"></script>
+    <div id="root"></div>
+    <noscript>
+      <p>Desenvolvedor em construção, projetos em execução.</p>
+      <p>Ative o JavaScript para ver o portfólio.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
