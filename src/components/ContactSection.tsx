@@ -1,20 +1,23 @@
 import { news } from "../data/news";
-import { revealDelay } from "../lib/useScrollReveal";
 import { profile } from "../data/profile";
+import { localize, useLang } from "../i18n";
 import { isHighlighted, visibleNews } from "../lib/news";
+import { revealDelay } from "../lib/useScrollReveal";
 
 function displayUrl(url: string) {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
 export function ContactSection() {
-  const archive = visibleNews(news);
+  const { lang, t } = useLang();
+  const archive = visibleNews(news).map((item) => localize(item, lang));
+  const resumeUrl = profile.links.resume && !/^https?:/.test(profile.links.resume) ? `${import.meta.env.BASE_URL}${profile.links.resume}` : profile.links.resume;
 
   return (
     <section id="contato" className="section reveal" aria-labelledby="titulo-contato">
       <div className="wrap">
-        <p className="kicker">05 — Contato</p>
-        <h2 id="titulo-contato">Contato</h2>
+        <p className="kicker">{t.kickers.contato}</p>
+        <h2 id="titulo-contato">{t.contactTitle}</h2>
         <ul className="contact-list reveal" style={revealDelay(80)}>
           <li>
             <span>GitHub</span>
@@ -23,7 +26,7 @@ export function ContactSection() {
                 {displayUrl(profile.links.github)}
               </a>
             ) : (
-              <span className="missing">A definir</span>
+              <span className="missing">{t.missing}</span>
             )}
           </li>
           <li>
@@ -33,35 +36,37 @@ export function ContactSection() {
                 {displayUrl(profile.links.linkedin)}
               </a>
             ) : (
-              <span className="missing">A definir</span>
+              <span className="missing">{t.missing}</span>
             )}
           </li>
           <li>
-            <span>E-mail</span>
+            <span>{t.email}</span>
             {profile.links.email.includes("@") ? (
               <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
             ) : (
-              <span className="missing">A definir</span>
+              <span className="missing">{t.missing}</span>
             )}
           </li>
           <li>
-            <span>Currículo</span>
-            {profile.links.resume ? (
-              <a href={profile.links.resume}>Abrir currículo</a>
+            <span>{t.resume}</span>
+            {resumeUrl ? (
+              <a href={resumeUrl} target="_blank" rel="noreferrer">
+                {t.openResume}
+              </a>
             ) : (
-              <span className="missing">A definir</span>
+              <span className="missing">{t.missing}</span>
             )}
           </li>
         </ul>
         {archive.length > 0 ? (
           <div className="archive reveal" style={revealDelay(160)}>
-            <h3>Novidades</h3>
+            <h3>{t.newsTitle}</h3>
             <ul>
               {archive.map((item) => (
                 <li key={item.id}>
                   <strong>{item.title}</strong>
                   <span>{item.description}</span>
-                  {isHighlighted(item) ? <em>Em destaque</em> : <em>No acervo</em>}
+                  {isHighlighted(item) ? <em>{t.highlighted}</em> : <em>{t.archived}</em>}
                 </li>
               ))}
             </ul>

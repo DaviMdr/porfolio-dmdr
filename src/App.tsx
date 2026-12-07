@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { news } from "./data/news";
-import { profile } from "./data/profile";
+import { profiles } from "./data/profile";
 import { thoughts } from "./data/thoughts";
-import type { Gaze, NewsItem, ProjectCategory, Thought } from "./data/types";
+import type { NewsItem, ProjectCategory, Thought } from "./data/types";
 import { isHighlighted, visibleNews } from "./lib/news";
 import { useScrollReveal } from "./lib/useScrollReveal";
+import { useAnalytics } from "./lib/useAnalytics";
+import { localize, useLang } from "./i18n";
 import { AboutSection } from "./components/AboutSection";
 import { ContactSection } from "./components/ContactSection";
 import { Hero } from "./components/Hero";
@@ -13,18 +15,20 @@ import { ProjectsSection } from "./components/ProjectsSection";
 import { SiteHeader } from "./components/SiteHeader";
 import { SkillsSection } from "./components/SkillsSection";
 
-const restGaze: Gaze = { yaw: 0, pitch: 0.04 };
-
 export default function App() {
   const [filter, setFilter] = useState<ProjectCategory | "todos">("todos");
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [gaze, setGaze] = useState<Gaze>(restGaze);
-  const [discover, setDiscover] = useState(false);
+  const [discover, setDiscover] = useState(0);
   const [openNews, setOpenNews] = useState<NewsItem | null>(null);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  const published = useMemo(() => visibleNews(news), []);
+  const { lang, t } = useLang();
+  const profile = profiles[lang];
+  const localThoughts = useMemo(() => thoughts.map((thought) => localize(thought, lang)), [lang]);
+  const published = useMemo(() => visibleNews(news).map((item) => localize(item, lang)), [lang]);
   const newsBubbles = useMemo(() => published.map((item) => ({ item, fresh: isHighlighted(item) })), [published]);
+
+  useAnalytics(profile.goatcounter);
   const hasFreshNews = newsBubbles.some((item) => item.fresh);
 
   useEffect(() => {
@@ -39,9 +43,7 @@ export default function App() {
 
   useEffect(() => {
     if (!hasFreshNews || reducedMotion) return;
-    setDiscover(true);
-    const timer = window.setTimeout(() => setDiscover(false), 1500);
-    return () => window.clearTimeout(timer);
+    setDiscover((count) => count + 1);
   }, [hasFreshNews, reducedMotion]);
 
   function scrollTo(target: string) {
@@ -54,21 +56,21 @@ export default function App() {
   }
 
   function selectThought(thought: Thought) {
-    setActiveId(thought.id);
-    setGaze(thought.gaze);
     setOpenNews(null);
+    // Clicar de novo no pensamento ativo desmarca e o personagem volta ao repouso.
+    if (activeId === thought.id) {
+      setActiveId(null);
+      return;
+    }
+    setActiveId(thought.id);
     browse(thought.filter, thought.target);
   }
 
   function selectNews(item: NewsItem) {
     setActiveId(item.id);
-    setGaze(item.gaze);
     if (isHighlighted(item)) {
       setOpenNews(item);
-      if (!reducedMotion) {
-        setDiscover(true);
-        window.setTimeout(() => setDiscover(false), 1400);
-      }
+      if (!reducedMotion) setDiscover((count) => count + 1);
       return;
     }
     setOpenNews(null);
@@ -78,15 +80,14 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#conteudo">
-        Ir para o conteúdo
+        {t.skip}
       </a>
       <SiteHeader />
       <main id="conteudo" tabIndex={-1}>
         <Hero
-          thoughts={thoughts}
+          thoughts={localThoughts}
           news={newsBubbles}
           activeId={activeId}
-          gaze={gaze}
           discover={discover}
           reducedMotion={reducedMotion}
           onThought={selectThought}
@@ -106,8 +107,11 @@ export default function App() {
       </footer>
       {openNews ? (
         <NewsDialog
-          item={openNews}
-          onClose={() => setOpenNews(null)}
+          item={published.find((item) => item.id === openNews.id) ?? openNews}
+          onClose={() => {
+            setOpenNews(null);
+            setActiveId(null);
+          }}
           onOpen={(item) => {
             setOpenNews(null);
             browse(item.filter, item.target);

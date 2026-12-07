@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navItems, profile } from "../data/profile";
+import { useLang } from "../i18n";
 
 export function SiteHeader() {
+  const { lang, t, setLang } = useLang();
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("#inicio");
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const sections = navItems
@@ -12,7 +15,7 @@ export function SiteHeader() {
 
     const onScroll = () => {
       const marker = window.scrollY + 120;
-      let next = navItems[0].href;
+      let next: string = navItems[0].href;
       sections.forEach((section) => {
         if (section.offsetTop <= marker) next = `#${section.id}`;
       });
@@ -32,12 +35,19 @@ export function SiteHeader() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const onPointer = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
   }, [open]);
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="wrap header-bar">
         <a className="brand" href="#inicio">
           <span className="brand-mark" aria-hidden="true">
@@ -47,7 +57,7 @@ export function SiteHeader() {
           </span>
           <span>{profile.givenName}</span>
         </a>
-        <nav id="menu" className={open ? "nav is-open" : "nav"} aria-label="Principal">
+        <nav id="menu" className={open ? "nav is-open" : "nav"} aria-label={t.navLabel}>
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -55,19 +65,31 @@ export function SiteHeader() {
               aria-current={current === item.href ? "true" : undefined}
               onClick={() => setOpen(false)}
             >
-              {item.label}
+              {t.nav[item.id]}
             </a>
           ))}
         </nav>
-        <button
-          className="nav-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="menu"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? "Fechar" : "Menu"}
-        </button>
+        <div className="header-tools">
+          <button
+            className="lang-toggle"
+            type="button"
+            lang={lang === "pt" ? "en" : "pt-BR"}
+            aria-label={t.langButtonLabel}
+            title={t.langButtonLabel}
+            onClick={() => setLang(lang === "pt" ? "en" : "pt")}
+          >
+            {t.langButton}
+          </button>
+          <button
+            className="nav-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? t.close : t.menu}
+          </button>
+        </div>
       </div>
     </header>
   );

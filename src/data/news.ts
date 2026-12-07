@@ -22,7 +22,10 @@ export const news: NewsItem[] = [
     color: "#f0d060",
     target: "projetos",
     filter: "jogos",
-    gaze: { yaw: 0.12, pitch: -0.22 },
-    position: { x: "58%", y: "74%" },
+    en: {
+      title: "Kingdom of Solmerya reached V1",
+      description: "The village of Thornwood is playable: map, movement, NPCs, interface and progression systems.",
+      phrase: "Thornwood village is up and running.",
+    },
   },
 ];

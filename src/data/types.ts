@@ -1,21 +1,20 @@
+export type Lang = "pt" | "en";
+
 export type ProjectCategory = "csharp" | "jogos" | "python" | "dados" | "machine-learning" | "web";
 
 export type SkillLevel = "projeto" | "estudo";
-
-export type Gaze = {
-  yaw: number;
-  pitch: number;
-};
 
 export type Thought = {
   id: string;
   label: string;
   phrase: string;
+  /** Chamada curta da bolha na cena, com seta (ex.: "Projetos em C#"). */
+  cta: string;
   color: string;
   filter: ProjectCategory;
   target: string;
-  gaze: Gaze;
-  position: { x: string; y: string };
+  /** Textos em inglês. O que faltar usa o português. */
+  en?: { label?: string; phrase?: string; cta?: string };
 };
 
 export type Project = {
@@ -23,19 +22,25 @@ export type Project = {
   name: string;
   description: string;
   objective: string;
+  /** O que o projeto ensinou: dificuldade e como foi resolvida. */
+  learned: string;
   categories: ProjectCategory[];
   technologies: string[];
   status: string;
+  /** Em andamento (muda a cor do selo de status). */
+  wip?: boolean;
   cover: string;
   coverAlt: string;
   codeUrl: string;
   demoUrl: string;
+  en?: { name?: string; description?: string; objective?: string; learned?: string; status?: string; coverAlt?: string };
 };
 
 export type SkillGroup = {
   title: string;
   featured?: boolean;
-  items: { name: string; level: SkillLevel }[];
+  items: { name: string; level: SkillLevel; en?: string }[];
+  en?: { title?: string };
 };
 
 export type NewsItem = {
@@ -50,6 +55,5 @@ export type NewsItem = {
   color: string;
   target: string;
   filter: ProjectCategory;
-  gaze: Gaze;
-  position: { x: string; y: string };
+  en?: { title?: string; description?: string; label?: string; phrase?: string };
 };
